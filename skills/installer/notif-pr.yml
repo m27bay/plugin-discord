@@ -1,0 +1,21 @@
+name: Notif PR
+on:
+  # pull_request_target : le secret est aussi dispo pour les PR de forks ; aucun checkout, donc aucun code de la PR n'est exécuté.
+  pull_request_target:
+    types: [opened, ready_for_review]
+permissions: {}
+jobs:
+  discord:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          URL: ${{ secrets.DISCORD_WEBHOOK_PR }}
+          NUM: ${{ github.event.pull_request.number }}
+          # Titre passé par env, jamais interpolé dans le script : pas d'injection de commande.
+          TITRE: ${{ github.event.pull_request.title }}
+          AUTEUR: ${{ github.event.pull_request.user.login }}
+          LIEN: ${{ github.event.pull_request.html_url }}
+        run: |
+          MSG="# PR ouverte"$'\n\n'"\`#$NUM $TITRE\`"$'\n'"par $AUTEUR — <$LIEN>"
+          jq -n --arg c "${MSG:0:1900}" '{content:$c, allowed_mentions:{parse:[]}}' | curl -fsS --retry 3 -H "Content-Type: application/json" -d @- "$URL"

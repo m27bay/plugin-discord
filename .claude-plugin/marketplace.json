@@ -1,0 +1,11 @@
+{
+  "name": "plugin-discord",
+  "owner": { "name": "m27bay" },
+  "plugins": [
+    {
+      "name": "discord",
+      "source": "./",
+      "description": "Notifications Discord d'un dépôt GitHub (mises en prod, PR), chacune dans son salon, via des webhooks gardés en secrets GitHub (/discord:installer)."
+    }
+  ]
+}

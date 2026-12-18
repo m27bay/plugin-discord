@@ -1,0 +1,8 @@
+{
+  "name": "discord",
+  "version": "2.0.0",
+  "description": "Notifications Discord d'un dépôt GitHub (mises en prod, PR), chacune dans son salon, via des webhooks gardés en secrets GitHub (/discord:installer).",
+  "author": { "name": "m27bay" },
+  "license": "MIT",
+  "keywords": ["discord", "github", "actions", "notification"]
+}
